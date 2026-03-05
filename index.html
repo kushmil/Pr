@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnshuRajhans Portfolio</title>
+
+    <!-- PWA Web Manifest -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22AnshuRajhans%20Portfolio%22%2C%22short_name%22%3A%22Anshu%20Portfolio%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23000000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%23000%27%20rx%3D%2720%27%2F%253E%253Ctext%20x%3D%2750%27%20y%3D%2765%27%20font-family%3D%27sans-serif%27%20font-size%3D%2750%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%253EA%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000' rx='20'/%3E%3Ctext x='50' y='65' font-family='sans-serif' font-size='50' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kavoon&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Required Libraries via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        kavoon: ['Kavoon', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            blue: '#bae6fd',
+                            pink: '#fbcfe8',
+                            green: '#bbf7d0',
+                            lavender: '#e9d5ff',
+                            peach: '#fed7aa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Inline CSS -->
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            scrollbar-width: none;
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Smooth Fade & Scale */
+        .fade-out {
+            opacity: 0;
+            transform: scale(1.05);
+            transition: all 0.5s ease-in-out;
+            pointer-events: none;
+        }
+
+        /* Dynamic Island Animations */
+        #dynamic-island {
+            transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .island-collapsed {
+            width: 120px;
+            height: 36px;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+        .island-expanded {
+            width: 280px;
+            height: 380px;
+            border-radius: 32px;
+            cursor: default;
+        }
+        
+        .island-menu {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .island-expanded .island-menu {
+            opacity: 1;
+            pointer-events: auto;
+            transition-delay: 0.2s;
+        }
+        .island-expanded .island-indicator {
+            opacity: 0;
+        }
+
+        /* Soft card lift hover */
+        .card-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-poppins antialiased transition-colors duration-300">
+
+    <!-- 1. SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 transition-all duration-500">
+        <div class="animate__animated animate__zoomIn text-center flex flex-col items-center">
+            <!-- Minimal Loader -->
+            <div class="w-12 h-1 bg-zinc-900 dark:bg-zinc-100 rounded-full mb-8 overflow-hidden">
+                <div class="h-full bg-zinc-300 dark:bg-zinc-600 w-1/2 animate-[ping_1.5s_ease-in-out_infinite]"></div>
+            </div>
+            
+            <h1 class="font-kavoon text-5xl md:text-6xl text-zinc-900 dark:text-white mb-2">AnshuRajhans</h1>
+            <h2 class="text-lg text-zinc-600 dark:text-zinc-400 font-medium tracking-wide">Developer Portfolio</h2>
+            
+            <p class="absolute bottom-10 text-xs text-zinc-400 dark:text-zinc-500 tracking-widest uppercase">Built by Anshu Studio</p>
+        </div>
+    </div>
+
+    <!-- 2. DYNAMIC ISLAND (Top Navigation) -->
+    <div class="fixed top-4 left-0 right-0 flex justify-center z-50">
+        <div id="dynamic-island" class="bg-black dark:bg-zinc-900 shadow-[0_10px_40px_rgba(0,0,0,0.2)] island-collapsed flex flex-col items-center justify-start overflow-hidden relative" onclick="toggleIsland(event)">
+            
+            <!-- Indicator (Collapsed state) -->
+            <div class="island-indicator absolute top-0 left-0 w-full h-full flex items-center justify-center transition-opacity duration-300 pointer-events-none">
+                <div class="w-8 h-1 bg-white/30 rounded-full"></div>
+            </div>
+
+            <!-- Expanded Menu Content -->
+            <nav class="island-menu w-full h-full flex flex-col pt-8 px-6 pb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-white font-kavoon text-xl tracking-wider">Menu</span>
+                    <button onclick="closeIsland(event)" class="text-white/50 hover:text-white transition p-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <ul class="flex flex-col gap-4 text-white font-medium">
+                    <li><a href="#hero" onclick="closeIsland(event)" class="flex items-center gap-3 text-white/80 hover:text-white transition"><i data-lucide="home" class="w-4 h-4"></i> Home</a></li>
+                    <li><a href="#about" onclick="closeIsland(event)" class="flex items-center gap-3 text-white/80 hover:text-white transition"><i data-lucide="user" class="w-4 h-4"></i> About Me</a></li>
+                    <li><a href="#skills" onclick="closeIsland(event)" class="flex items-center gap-3 text-white/80 hover:text-white transition"><i data-lucide="code" class="w-4 h-4"></i> Skills</a></li>
+                    <li><a href="#projects" onclick="closeIsland(event)" class="flex items-center gap-3 text-white/80 hover:text-white transition"><i data-lucide="briefcase" class="w-4 h-4"></i> Projects</a></li>
+                    <li><a href="#contact" onclick="closeIsland(event)" class="flex items-center gap-3 text-white/80 hover:text-white transition"><i data-lucide="mail" class="w-4 h-4"></i> Contact</a></li>
+                    <li><a href="#settings" onclick="closeIsland(event)" class="flex items-center gap-3 text-white/80 hover:text-white transition"><i data-lucide="settings" class="w-4 h-4"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="max-w-2xl mx-auto px-6 pt-32 pb-20 flex flex-col gap-24 overflow-x-hidden">
+
+        <!-- 3. HERO SECTION (Updated with your image) -->
+        <section id="hero" class="flex flex-col items-center text-center animate__animated animate__fadeIn">
+            <!-- Profile Image Container -->
+            <div class="w-32 h-32 bg-zinc-200 dark:bg-zinc-800 rounded-full mb-6 flex items-center justify-center overflow-hidden border-4 border-white dark:border-zinc-900 shadow-sm">
+                <img 
+                    src="https://i.postimg.cc/3RRHJw3Y/25736fa6-e278-45a4-9cae-c2d6bbb8be65-1-all-502-removebg-preview.png" 
+                    alt="AnshuRajhans Profile" 
+                    class="w-full h-full object-cover scale-110 mt-2"
+                />
+            </div>
+            <h1 class="font-kavoon text-5xl md:text-7xl mb-4 text-zinc-900 dark:text-white">AnshuRajhans</h1>
+            <h2 class="text-xl md:text-2xl text-zinc-600 dark:text-zinc-300 font-medium mb-4">Creative Developer & Web Builder</h2>
+            <p class="text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed text-sm md:text-base">
+                A passion for coding and a profound love for web design. I focus on creating minimal interfaces with smooth, creative UI experiences.
+            </p>
+        </section>
+
+        <!-- 4. ABOUT ME SECTION -->
+        <section id="about">
+            <h3 class="font-kavoon text-3xl mb-6 ml-2">About Me</h3>
+            <div class="bg-white dark:bg-zinc-900 rounded-[32px] p-8 shadow-sm card-lift border border-zinc-100 dark:border-zinc-800/50">
+                <div class="flex items-center gap-4 mb-4 text-zinc-900 dark:text-white">
+                    <div class="p-3 bg-zinc-100 dark:bg-zinc-800 rounded-2xl">
+                        <i data-lucide="smile" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold">Hello there!</h4>
+                </div>
+                <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    My name is AnshuRajhans.<br><br>
+                    I enjoy building modern web apps using HTML, CSS and JavaScript. 
+                    I focus on creating minimal interfaces with smooth animations, strictly adhering to clean UI standards.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. SKILLS SECTION -->
+        <section id="skills">
+            <h3 class="font-kavoon text-3xl mb-6 ml-2">Skills</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                
+                <div class="bg-pastel-blue dark:bg-sky-900/40 p-6 rounded-[28px] card-lift flex flex-col items-center text-center">
+                    <i data-lucide="file-code" class="w-8 h-8 text-sky-700 dark:text-sky-300 mb-3"></i>
+                    <h4 class="font-semibold text-sky-900 dark:text-sky-100">HTML</h4>
+                    <p class="text-xs text-sky-700/80 dark:text-sky-300/80 mt-1">Structure</p>
+                </div>
+
+                <div class="bg-pastel-pink dark:bg-pink-900/40 p-6 rounded-[28px] card-lift flex flex-col items-center text-center">
+                    <i data-lucide="palette" class="w-8 h-8 text-pink-700 dark:text-pink-300 mb-3"></i>
+                    <h4 class="font-semibold text-pink-900 dark:text-pink-100">CSS</h4>
+                    <p class="text-xs text-pink-700/80 dark:text-pink-300/80 mt-1">Styling</p>
+                </div>
+
+                <div class="bg-pastel-green dark:bg-green-900/40 p-6 rounded-[28px] card-lift flex flex-col items-center text-center">
+                    <i data-lucide="terminal" class="w-8 h-8 text-green-700 dark:text-green-300 mb-3"></i>
+                    <h4 class="font-semibold text-green-900 dark:text-green-100">JavaScript</h4>
+                    <p class="text-xs text-green-700/80 dark:text-green-300/80 mt-1">Logic</p>
+                </div>
+
+                <div class="bg-pastel-lavender dark:bg-purple-900/40 p-6 rounded-[28px] card-lift flex flex-col items-center text-center">
+                    <i data-lucide="layout" class="w-8 h-8 text-purple-700 dark:text-purple-300 mb-3"></i>
+                    <h4 class="font-semibold text-purple-900 dark:text-purple-100">UI Design</h4>
+                    <p class="text-xs text-purple-700/80 dark:text-purple-300/80 mt-1">Aesthetics</p>
+                </div>
+
+                <div class="bg-pastel-peach dark:bg-orange-900/40 p-6 rounded-[28px] card-lift flex flex-col items-center text-center">
+                    <i data-lucide="zap" class="w-8 h-8 text-orange-700 dark:text-orange-300 mb-3"></i>
+                    <h4 class="font-semibold text-orange-900 dark:text-orange-100">Animation</h4>
+                    <p class="text-xs text-orange-700/80 dark:text-orange-300/80 mt-1">Motion</p>
+                </div>
+
+                <div class="bg-zinc-200 dark:bg-zinc-800 p-6 rounded-[28px] card-lift flex flex-col items-center text-center">
+                    <i data-lucide="smartphone" class="w-8 h-8 text-zinc-700 dark:text-zinc-300 mb-3"></i>
+                    <h4 class="font-semibold text-zinc-900 dark:text-zinc-100">Web Apps</h4>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">PWA Ready</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. PROJECTS SECTION -->
+        <section id="projects">
+            <h3 class="font-kavoon text-3xl mb-6 ml-2">Projects</h3>
+            <div class="flex flex-col gap-4">
+                
+                <div class="bg-white dark:bg-zinc-900 p-5 rounded-[28px] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-zinc-100 dark:border-zinc-800/50 card-lift">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center shrink-0">
+                            <i data-lucide="box" class="w-6 h-6 text-zinc-700 dark:text-zinc-300"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-zinc-900 dark:text-white">PWA Apps</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400">Installable web applications</p>
+                        </div>
+                    </div>
+                    <button onclick="showProjectPreview()" class="w-full md:w-auto px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-full hover:scale-105 transition-transform active:scale-95">View</button>
+                </div>
+
+                <div class="bg-white dark:bg-zinc-900 p-5 rounded-[28px] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-zinc-100 dark:border-zinc-800/50 card-lift">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center shrink-0">
+                            <i data-lucide="mouse-pointer-click" class="w-6 h-6 text-zinc-700 dark:text-zinc-300"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-zinc-900 dark:text-white">UI Experiments</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400">Minimal interaction concepts</p>
+                        </div>
+                    </div>
+                    <button onclick="showProjectPreview()" class="w-full md:w-auto px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-full hover:scale-105 transition-transform active:scale-95">View</button>
+                </div>
+
+                <div class="bg-white dark:bg-zinc-900 p-5 rounded-[28px] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-zinc-100 dark:border-zinc-800/50 card-lift">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-zinc-700 dark:text-zinc-300"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-zinc-900 dark:text-white">AI Landing Pages</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400">High-converting web presence</p>
+                        </div>
+                    </div>
+                    <button onclick="showProjectPreview()" class="w-full md:w-auto px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-full hover:scale-105 transition-transform active:scale-95">View</button>
+                </div>
+
+                <div class="bg-white dark:bg-zinc-900 p-5 rounded-[28px] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-zinc-100 dark:border-zinc-800/50 card-lift">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center shrink-0">
+                            <i data-lucide="monitor-play" class="w-6 h-6 text-zinc-700 dark:text-zinc-300"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-zinc-900 dark:text-white">Interactive Web Apps</h4>
+                            <p class="text-sm text-zinc-500 dark:text-zinc-400">Dynamic & seamless tools</p>
+                        </div>
+                    </div>
+                    <button onclick="showProjectPreview()" class="w-full md:w-auto px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-full hover:scale-105 transition-transform active:scale-95">View</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact">
+            <h3 class="font-kavoon text-3xl mb-6 ml-2">Contact</h3>
+            <div class="bg-white dark:bg-zinc-900 p-8 rounded-[32px] shadow-sm border border-zinc-100 dark:border-zinc-800/50 card-lift flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-4">
+                    <i data-lucide="instagram" class="w-8 h-8 text-zinc-900 dark:text-white"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-1">@anshurajhas</h4>
+                <p class="text-zinc-500 dark:text-zinc-400 mb-6 text-sm">Developer: AnshuRajhans &bull; Anshu Studio</p>
+                
+                <button onclick="triggerContactToast()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full transition-all active:scale-95 shadow-md flex items-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                </button>
+            </div>
+        </section>
+
+        <!-- 8. SETTINGS SECTION -->
+        <section id="settings">
+            <h3 class="font-kavoon text-3xl mb-6 ml-2">Settings</h3>
+            <div class="bg-white dark:bg-zinc-900 p-6 rounded-[28px] shadow-sm border border-zinc-100 dark:border-zinc-800/50 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-700 dark:text-zinc-300">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-zinc-900 dark:text-white">Theme</h4>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">Toggle light / dark mode</p>
+                    </div>
+                </div>
+                
+                <button id="theme-toggle" onclick="toggleTheme()" class="w-14 h-8 bg-zinc-200 dark:bg-blue-600 rounded-full relative transition-colors duration-300">
+                    <div class="w-6 h-6 bg-white rounded-full absolute top-1 left-1 dark:left-7 transition-all duration-300 shadow-sm"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 9. FOOTER -->
+        <footer class="mt-10 pt-10 border-t border-zinc-200 dark:border-zinc-800 flex flex-col items-center text-center pb-10">
+            <h5 class="font-kavoon text-xl text-zinc-900 dark:text-white mb-2">AnshuRajhans Portfolio</h5>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-1">Developed by Anshu Studio</p>
+            <p class="text-xs text-zinc-400 dark:text-zinc-500 flex items-center gap-1">
+                <i data-lucide="instagram" class="w-3 h-3"></i> @anshurajhas
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        lucide.createIcons();
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('fade-out');
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 500); 
+            }, 3000); 
+        });
+
+        const dynamicIsland = document.getElementById('dynamic-island');
+        let islandExpanded = false;
+
+        function toggleIsland(e) {
+            if (!islandExpanded) {
+                dynamicIsland.classList.remove('island-collapsed');
+                dynamicIsland.classList.add('island-expanded');
+                islandExpanded = true;
+            }
+        }
+
+        function closeIsland(e) {
+            e.stopPropagation(); 
+            if (islandExpanded) {
+                dynamicIsland.classList.remove('island-expanded');
+                dynamicIsland.classList.add('island-collapsed');
+                islandExpanded = false;
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (islandExpanded && !dynamicIsland.contains(e.target)) {
+                closeIsland(e);
+            }
+        });
+
+        const htmlElement = document.documentElement;
+        
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        function toggleTheme() {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function showProjectPreview() {
+            const isDark = htmlElement.classList.contains('dark');
+            Swal.fire({
+                title: 'Project Preview',
+                text: 'This project preview will be available soon.',
+                icon: 'info',
+                confirmButtonText: 'Got it',
+                buttonsStyling: false,
+                background: isDark ? '#18181b' : '#ffffff',
+                color: isDark ? '#ffffff' : '#18181b',
+                customClass: {
+                    popup: 'rounded-[32px]',
+                    confirmButton: 'px-8 py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-full hover:scale-105 transition-transform active:scale-95 mt-4'
+                }
+            });
+        }
+
+        function triggerContactToast() {
+            const isDark = htmlElement.classList.contains('dark');
+            iziToast.show({
+                message: 'Thanks for visiting my portfolio!',
+                position: 'bottomCenter',
+                theme: isDark ? 'dark' : 'light',
+                backgroundColor: isDark ? '#27272a' : '#ffffff',
+                messageColor: isDark ? '#ffffff' : '#18181b',
+                progressBarColor: '#2563eb',
+                borderRadius: '16px',
+                animateInside: true,
+                timeout: 3000,
+                icon: 'icon-mail', 
+                close: false
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                const CACHE_NAME = 'anshurajhans-portfolio-v1';
+                self.addEventListener('install', (e) => {
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', (e) => {
+                    e.waitUntil(self.clients.claim());
+                });
+                self.addEventListener('fetch', (e) => {
+                    e.respondWith(
+                        caches.match(e.request).then((response) => {
+                            return response || fetch(e.request).then((fetchRes) => {
+                                return caches.open(CACHE_NAME).then((cache) => {
+                                    if(e.request.url.startsWith('http')) {
+                                        cache.put(e.request, fetchRes.clone());
+                                    }
+                                    return fetchRes;
+                                });
+                            });
+                        }).catch(() => {
+                            return new Response("Offline Content Available.");
+                        })
+                    );
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl).then(registration => {
+                console.log('PWA Ready: ServiceWorker registration successful');
+            }).catch(err => {
+                console.error('ServiceWorker registration failed: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
